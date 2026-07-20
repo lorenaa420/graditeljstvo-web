@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graditelj-Mont | Završni radovi i adaptacije</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --bg-card-hover: #262626;
+            --accent: #ff7a00;
+            --accent-hover: #e06c00;
+            --text-main: #ffffff;
+            --text-muted: #b0b0b0;
+            --border: #333333;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden; /* Sprečava neželjeno horizontalno pomicanje */
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: var(--text-main);
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+/* HERO SEKCIJA */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center; /* Vertikalno centriranje */
+    justify-content: center; /* Horizontalno centriranje */
+    padding-top: 80px;
+    text-align: center; /* Centrira tekst unutar */
+}
+
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto; /* Osigurava da je sam blok u sredini */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Sadržaj unutra ravna po sredini */
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center; /* OVO CENTRIRA GUMBE HORIZONTALNO */
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 22px;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* SECTIONS GENERAL */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* O NAMA SEKCIJA */
+        .about {
+            background-color: var(--bg-dark);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .about-text h3 span {
+            color: var(--accent);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            height: 380px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* USLUGE */
+        .services {
+            background-color: #161616;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 40px 30px;
+            border-radius: 6px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            background-color: var(--bg-card-hover);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* PREDNOSTI OBRTA */
+        .features {
+            background-color: var(--bg-dark);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .feature-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .feature-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* GALERIJA */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .gallery-card:hover {
+            border-color: var(--accent);
+        }
+
+        .gallery-image-wrapper {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .gallery-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-card:hover .gallery-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .gallery-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--accent);
+            color: var(--text-main);
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 3px;
+        }
+
+        .gallery-content {
+            padding: 25px;
+        }
+
+        .gallery-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .gallery-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* KONTAKT SEKCIJA */
+        .contact {
+            background-color: #161616;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            word-break: break-word;
+        }
+
+        .contact-item h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .contact-item p {
+            color: var(--text-main);
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 14px;
+            border-radius: 4px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--bg-dark);
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--accent);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-dark);
+                border-bottom: 1px solid var(--border);
+                padding: 30px;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .header-container .btn {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+
+            .contact-wrapper {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Graditelj<span>- Mont</span></a>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#o-nama">O nama</a></li>
+                    <li><a href="#usluge">Usluge</a></li>
+                    <li><a href="#galeriija">Galerija radova</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </nav>
+            <a href="#kontakt" class="btn">Besplatna ponuda</a>
+            <div class="menu-toggle" id="menuToggle">
+                &#9776;
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SEKCIJA -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Vrhunske adaptacije i uređenje interijera <span>od temelja do krova</span></h1>
+                <p>Specijalizirani obrt za završne radove u građevinarstvu. Preciznost, vrhunski materijali i poštivanje rokova jamstvo su našeg kvaliteta.</p>
+                <div class="hero-btns">
+                    <a href="#kontakt" class="btn">Zatraži besplatnu procjenu</a>
+                    <a href="#usluge" class="btn-outline">Saznaj više</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O NAMA SEKCIJA -->
+    <section id="o-nama" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>O nama</h2>
+                <p>Saznajte tko stoji iza imena Graditelj-Mont i zašto nam klijenti s povjerenjem prepuštaju svoje domove.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Vaš pouzdani partner za <span>vrhunske adaptacije</span></h3>
+                    <p>Obrt <strong>Graditelj-Mont</strong> je nastao iz dugogodišnje strasti prema graditeljstvu, preciznosti i uređenju interijera. Kroz godine rada specijalizirali smo se za cjelovite adaptacije i završne radove, spajajući tradicionalno majstorstvo s modernim građevinskim trendovima.</p>
+                    <p>Naš pristup temelji se na transparentnosti, jasnim dogovorima i maksimalnoj posvećenosti svakom projektu — bez obzira radi li se o uređenju manjeg stana ili kompletnom preuređenju poslovnog prostora. Vaša vizija u kombinaciji s našim iskustvom jamči rezultat na koji ćete biti ponosni dugi niz godina.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Građevinski radnici na gradilištu">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREDNOSTI OBRTA -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-number">100%</div>
+                    <h3>Točnost rokova</h3>
+                    <p>Poštujemo dogovorene vremenske okvire bez iznimaka.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">Čisto</div>
+                    <h3>Urednost nakon radova</h3>
+                    <p>Prostor iza nas ostavljamo potpuno čistim i spremnim.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">15+</div>
+                    <h3>Godina iskustva</h3>
+                    <p>Stručni tim s dugogodišnjim iskustvom na zahtjevnim projektima.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">2 god</div>
+                    <h3>Garancija</h3>
+                    <p>Dajemo jamstvo na sve izvedene završne radove.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCIJA USLUGA -->
+    <section id="usluge" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Naše usluge</h2>
+                <p>Pružamo kompletne usluge uređenja interijera i završnih radova visoke kvalitete.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Adaptacije "ključ u ruke"</h3>
+                    <p>Kompletno preuređenje stanova i poslovnih prostora od rušenja i odvoza šute do završnog bojenja.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧱</div>
+                    <h3>Postavljanje keramike</h3>
+                    <p>Precizno polaganje svih vrsta pločica, mozaika i kamena za kupaonice, kuhinje i terase uz lasersko ravnanje.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Soboslikarski radovi</h3>
+                    <p>Gletanje, bandažiranje, strojno i ručno bojenje zidova, te dekorativne tehnike po vašem izboru.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Suha gradnja (Knauf)</h3>
+                    <p>Izrada pregradnih zidova, obloga potkrovlja, spuštenih stropova i skrivene rasvjete s vrhunskom toplinskom izolacijom.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIJA PROJEKATA -->
+    <section id="galeriija" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Galerija radova</h2>
+                <p>Pogledajte dio naših uspješno završenih projekata i transformacija prostora.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <div class="gallery-image-wrapper">
+                        <span class="gallery-badge">Adaptacija</span>
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" alt="Kompletna adaptacija stana">
+                    </div>
+                    <div class="gallery-content">
+                        <h3>Kompletna adaptacija stana</h3>
+                        <p>Potpuno preuređenje stana od 65m² u Zagrebu - rušenje, instalacije, keramika i knauf.</p>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <div class="gallery-image-wrapper">
+                        <span class="gallery-badge">Keramika</span>
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Uređenje luksuzne kupaonice">
+                    </div>
+                    <div class="gallery-content">
+                        <h3>Uređenje luksuzne kupaonice</h3>
+                        <p>Postavljanje velikih formata keramike i ugradnja sanitarne opreme.</p>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <div class="gallery-image-wrapper">
+                        <span class="gallery-badge">Knauf i stropovi</span>
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Spušteni stropovi i rasvjeta">
+                    </div>
+                    <div class="gallery-content">
+                        <h3>Spušteni stropovi i ambijentalna rasvjeta</h3>
+                        <p>Izrada gips-kartonskih konstrukcija sa skrivenim kanalima za LED rasvjetu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAKT SEKCIJA -->
+    <section id="kontakt" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kontaktirajte nas</h2>
+                <p>Zatražite besplatnu procjenu radova ili pošaljite upit. Odgovaramo u najkraćem roku.</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Graditelj-Mont</h3>
+                    <p>Vaš pouzdani partner za završne građevinske radove i adaptacije. Obrt s tradicijom kvalitete.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div>📍</div>
+                            <div>
+                                <h4>Adresa</h4>
+                                <p>Zagrebačka cesta 12, Zagreb</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div>📞</div>
+                            <div>
+                                <h4>Telefon</h4>
+                                <p>+385 91 234 5678</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div>✉️</div>
+                            <div>
+                                <h4>E-mail</h4>
+                                <p>info@graditelj-mont.hr</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm" onsubmit="sendMail(event)">
+                    <div class="form-group">
+                        <label for="name">Vaše ime i prezime</label>
+                        <input type="text" id="name" class="form-control" placeholder="npr. Ivan Horvat" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Vaš E-mail</label>
+                        <input type="email" id="email" class="form-control" placeholder="npr. ivan@primjer.hr" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceType">Vrsta radova</label>
+                        <select id="serviceType" class="form-control" required>
+                            <option value="" disabled selected>Odaberite uslugu</option>
+                            <option value="Adaptacija ključ u ruke">Adaptacija "ključ u ruke"</option>
+                            <option value="Postavljanje keramike">Postavljanje keramike</option>
+                            <option value="Soboslikarski radovi">Soboslikarski radovi</option>
+                            <option value="Suha gradnja - Knauf">Suha gradnja (Knauf)</option>
+                            <option value="Ostalo">Ostalo / Više usluge</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Poruka / Opis radova</label>
+                        <textarea id="message" class="form-control" placeholder="Napišite okvirne dimenzije prostora i detalje radova..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Pošalji upit</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 <span>Graditelj-Mont</span>. Sva prava pridržana. | Izrada web rješenja za građevinarstvo</p>
+        </div>
+    </footer>
+
+    <!-- SKRIPTE -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        function sendMail(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const serviceType = document.getElementById('serviceType').value;
+            const message = document.getElementById('message').value;
+
+            const recipient = "info@graditelj-mont.hr";
+            const subject = encodeURIComponent("Novi upit s web stranice: " + serviceType);
+            const body = encodeURIComponent(
+                "Ime i prezime: " + name + "\n" +
+                "E-mail: " + email + "\n" +
+                "Vrsta radova: " + serviceType + "\n\n" +
+                "Poruka:\n" + message
+            );
+
+            window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
